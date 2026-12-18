@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beszélj · Habla</title>
+<meta name="theme-color" content="#1f2a44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beszélj">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="btnBack" class="icon" aria-label="Volver" hidden>‹</button>
+  <h1 id="title">Beszélj · Habla</h1>
+  <button id="btnFavs" class="icon" aria-label="Favoritos">★</button>
+  <button id="btnSettings" class="icon" aria-label="Ajustes">⚙</button>
+</header>
+
+<!-- HOME -->
+<main id="viewHome" class="view">
+  <section class="card">
+    <label class="lbl" data-i18n="yourName"></label>
+    <input id="inName" type="text" maxlength="24" placeholder="Álvaro">
+    <label class="lbl" data-i18n="yourLang"></label>
+    <select id="inLang"></select>
+  </section>
+
+  <button class="big primary" id="goFace">
+    <span class="emoji">🗣️</span>
+    <span><b data-i18n="faceTitle"></b><small data-i18n="faceDesc"></small></span>
+  </button>
+  <button class="big" id="goRoom">
+    <span class="emoji">👨‍👩‍👧</span>
+    <span><b data-i18n="roomTitle"></b><small data-i18n="roomDesc"></small></span>
+  </button>
+  <div class="card joinrow">
+    <input id="inJoin" type="text" data-i18n-ph="joinPh">
+    <button id="goJoin" data-i18n="join"></button>
+  </div>
+  <p id="supportNote" class="note"></p>
+</main>
+
+<!-- FACE TO FACE -->
+<main id="viewFace" class="view face" hidden>
+  <section class="half top" id="halfB">
+    <div class="feed" id="feedB"></div>
+    <div class="live" id="liveB"></div>
+    <button class="mic" id="micB"><span class="flag" id="flagB"></span><span id="micLblB"></span></button>
+  </section>
+  <div class="facebar">
+    <button id="btnSwap" class="small" data-i18n="swap"></button>
+    <label class="toggle"><input type="checkbox" id="autoTurns"> <span data-i18n="autoTurns"></span></label>
+  </div>
+  <section class="half bottom" id="halfA">
+    <div class="feed" id="feedA"></div>
+    <div class="live" id="liveA"></div>
+    <button class="mic" id="micA"><span class="flag" id="flagA"></span><span id="micLblA"></span></button>
+  </section>
+</main>
+
+<!-- ROOM -->
+<main id="viewRoom" class="view room" hidden>
+  <div class="roombar">
+    <span id="roomStatus" class="dot off"></span>
+    <span id="roomPeople"></span>
+    <button id="btnShare" class="small" data-i18n="invite"></button>
+  </div>
+  <div class="feed chat" id="chat"></div>
+  <div class="live" id="liveRoom"></div>
+  <footer class="composer">
+    <input id="inText" type="text" data-i18n-ph="typePh" enterkeyhint="send">
+    <button id="micRoom" class="mic round" aria-label="Hablar">🎤</button>
+  </footer>
+</main>
+
+<!-- FAVORITES -->
+<main id="viewFavs" class="view" hidden>
+  <h2 data-i18n="favTitle"></h2>
+  <p class="note" data-i18n="favNote"></p>
+  <div id="favList"></div>
+  <h2 data-i18n="starters"></h2>
+  <div id="starterList"></div>
+</main>
+
+<!-- SETTINGS -->
+<main id="viewSettings" class="view" hidden>
+  <section class="card">
+    <label class="lbl" data-i18n="tone"></label>
+    <select id="inTone">
+      <option value="te" data-i18n="toneTe"></option>
+      <option value="on" data-i18n="toneOn"></option>
+    </select>
+    <p class="note" data-i18n="toneNote"></p>
+    <label class="toggle"><input type="checkbox" id="inAutoSpeak"> <span data-i18n="autoSpeak"></span></label>
+    <label class="toggle"><input type="checkbox" id="inShowOrig"> <span data-i18n="showOrig"></span></label>
+    <label class="toggle"><input type="checkbox" id="inCheck"> <span data-i18n="check"></span></label>
+    <label class="lbl"><span data-i18n="rate"></span>: <span id="rateVal"></span></label>
+    <input id="inRate" type="range" min="0.6" max="1.3" step="0.05">
+    <button id="btnTestVoice" class="small" data-i18n="testVoice"></button>
+    <p class="note" id="voiceNote"></p>
+  </section>
+  <section class="card">
+    <h3 data-i18n="install"></h3>
+    <p class="note" data-i18n="installNote"></p>
+    <button id="btnInstall" class="small" hidden data-i18n="installNow"></button>
+  </section>
+</main>
+
+<!-- WORD POPUP -->
+<div id="wordPop" class="pop" hidden>
+  <div class="popin">
+    <button class="icon close" id="popClose">✕</button>
+    <div class="popword" id="popWord"></div>
+    <div class="popmain" id="popMain"></div>
+    <div class="popalt" id="popAlt"></div>
+    <div class="poprow">
+      <button id="popSay" data-i18n="say"></button>
+      <button id="popSlow" data-i18n="slow"></button>
+      <button id="popSave" data-i18n="save"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="0" fill="#1f2a44"/>
+<rect x="60" y="96" width="250" height="180" rx="40" fill="#e8a33d"/>
+<path d="M110 276 L100 340 L170 276Z" fill="#e8a33d"/>
+<rect x="202" y="236" width="250" height="180" rx="40" fill="#4caf7d"/>
+<path d="M402 416 L412 470 L342 416Z" fill="#4caf7d"/>
+<text x="185" y="210" font-family="Arial, sans-serif" font-size="110" font-weight="bold" fill="#1d1405" text-anchor="middle">Hola</text>
+<text x="327" y="352" font-family="Arial, sans-serif" font-size="110" font-weight="bold" fill="#06180e" text-anchor="middle">Szia</text>
+</svg>
